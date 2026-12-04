@@ -81,6 +81,48 @@ input[type=text],input[type=search],select{font:inherit;color:var(--ink);backgro
 .modal .in{max-width:900px;margin:0 auto;background:#fff;border-radius:14px;padding:10px}
 .modal img{display:block;width:100%;height:auto}
 .modal .bar2{display:flex;gap:10px;align-items:center;max-width:900px;margin:0 auto 10px;color:#fff}
+
+/* ---- motion ---- */
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes zoomin{from{opacity:0;transform:scale(.94) translateY(12px)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.045)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+@keyframes float{0%,100%{transform:perspective(1000px) rotateY(-14deg) rotateX(3deg) rotateZ(1.2deg) translateY(0)}50%{transform:perspective(1000px) rotateY(-10deg) rotateX(2deg) rotateZ(.6deg) translateY(-10px)}}
+@keyframes coverin{from{opacity:0}to{opacity:1}}
+@keyframes fin{from{opacity:0;transform:translateX(44px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes finL{from{opacity:0;transform:translateX(-44px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes foutL{to{opacity:0;transform:translateX(-56px) rotate(-3deg)}}
+@keyframes foutR{to{opacity:0;transform:translateX(56px) rotate(3deg)}}
+@keyframes foutUp{to{opacity:0;transform:translateY(-70px) scale(.94)}}
+#app.enter>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+#app.enter>*:nth-child(2){animation-delay:.07s}#app.enter>*:nth-child(3){animation-delay:.14s}#app.enter>*:nth-child(n+4){animation-delay:.2s}
+#app.enter .cards .fcard{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#app.enter .cards .fcard:nth-child(1){animation-delay:.18s}#app.enter .cards .fcard:nth-child(2){animation-delay:.25s}#app.enter .cards .fcard:nth-child(3){animation-delay:.32s}#app.enter .cards .fcard:nth-child(4){animation-delay:.39s}
+#app.enter .stats>div{animation:rise .5s cubic-bezier(.2,.8,.2,1) both}
+#app.enter .stats>div:nth-child(1){animation-delay:.25s}#app.enter .stats>div:nth-child(2){animation-delay:.32s}#app.enter .stats>div:nth-child(3){animation-delay:.39s}#app.enter .stats>div:nth-child(4){animation-delay:.46s}
+#app.enter .acard,#app.enter .script,#app.enter .chrow{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+#app.enter .acard:nth-child(-n+12),#app.enter .chrow:nth-child(-n+12){animation-delay:calc(var(--i,0)*.03s)}
+.coverbox img{animation:coverin 1s .15s both,float 7s 1s ease-in-out infinite}
+.bar>div{transform-origin:left;animation:grow .9s .15s cubic-bezier(.2,.8,.2,1) both}
+.bar.live>div{animation:none;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.btn,.fcard,.acard,.tabs button,.chap,.theme,.ck{transition:transform .15s,background .2s,border-color .2s,color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}.btn:active,.fcard:active,.acard:active{transform:scale(.97)}.acard:hover{transform:translateY(-3px)}
+.theme:active{transform:rotate(180deg)}
+.pop{animation:pop .4s}.shake{animation:shake .4s}
+.modal{animation:fade .25s}.modal .in{animation:zoomin .35s cubic-bezier(.2,.8,.2,1)}
+.deck{margin:14px 0}
+.fwrap{perspective:1400px;animation:fin .45s cubic-bezier(.2,.8,.2,1) both}
+.fwrap.inL{animation-name:finL}.fwrap.outL{animation:foutL .26s ease-in both}.fwrap.outR{animation:foutR .26s ease-in both}.fwrap.outUp{animation:foutUp .3s ease-in both}
+.flip{display:grid;width:100%;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.4,.2,.2,1);font:inherit;color:inherit}
+.flip.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:grid;min-height:270px;padding:26px;border:1.5px solid var(--line);border-radius:20px;background:linear-gradient(135deg,var(--card2),var(--card));backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:20px;line-height:1.5;box-shadow:var(--shadow)}
+.face.front{place-items:center;text-align:center}
+.face.back{transform:rotateY(180deg);text-align:left;font-size:18px;align-content:start}
+.face.back.esc{border-color:var(--bad)}
+.done-ic{width:64px;height:64px;border-radius:50%;background:var(--ok);color:#04251a;display:grid;place-items:center;font-size:34px;font-weight:800;margin:6px 0 14px;animation:pop .6s .1s both}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 @media print{nav.top,.revbar,.noprint,.foot{display:none!important}body{background:#fff;color:#000}.panel{box-shadow:none;border:1px solid #999;background:#fff}.ck{border-color:#bbb;color:#000}.hide-print{display:none!important}}
 @media(max-width:820px){.hero.two{grid-template-columns:1fr;padding:26px 22px}.coverbox{order:-1}.coverbox img{width:200px}.cards{grid-template-columns:1fr 1fr}.brand small{display:none}}
 @media(max-width:560px){.cards{grid-template-columns:1fr}.tabs{position:fixed;left:10px;right:10px;bottom:10px;margin:0;justify-content:space-between;z-index:30;box-shadow:var(--shadow)}.tabs button{padding:9px 2px;font-size:11px;flex:1}.theme{margin-left:auto}main{padding-bottom:140px}.panel{padding:18px}.revbar{bottom:62px}.revbar span{display:none}}
@@ -99,6 +141,9 @@ const HASH="bdebaf22b447a2b2263caced10d9007720684b75f0b9681b9395d5b74e6e0aa8",CO
 const $=s=>document.querySelector(s),app=$('#app');
 let S={};try{S=JSON.parse(localStorage.getItem('ward_guide')||'{}')}catch(e){}
 S.known=S.known||{};S.chk=S.chk||{};S.seen=S.seen||{};S.unlocked=!!S.unlocked;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function enter(){app.classList.remove('enter');void app.offsetWidth;app.classList.add('enter');document.querySelectorAll('.acard,.chrow').forEach((e,n)=>e.style.setProperty('--i',n))}
+function countUp(sel){if(RM)return;document.querySelectorAll(sel).forEach(el=>{const to=parseInt(el.textContent,10);if(!(to>0))return;const t0=performance.now();(function st(t){const p=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(st)})(t0)})}
 function save(){try{localStorage.setItem('ward_guide',JSON.stringify(S))}catch(e){}}
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function theme(t){document.documentElement.dataset.theme=t;S.theme=t;save();$('#theme').innerHTML=t==='dark'?'&#9728;':'&#9790;'}
@@ -109,20 +154,20 @@ function showRev(on){if(!REVIEW)return;$('#rev1').classList.toggle('hide',!on);$
 async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 function setNav(r){$('#tabs').classList.toggle('hide',!S.unlocked);showRev(S.unlocked);document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.r===r))}
 const R={home:()=>home(),lists:()=>lists(),scripts:()=>scripts(),algos:()=>algos(),flash:()=>flashSetup(),progress:()=>progress()};
-function go(r){if(!S.unlocked){gate();return}setNav(r);R[r]();window.scrollTo(0,0)}
+function go(r){if(!S.unlocked){gate();return}setNav(r);R[r]();window.scrollTo(0,0);enter();countUp('.stats b,.big-n')}
 document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>go(b.dataset.r));$('#brand').onclick=()=>go('home');
 const FOOT=`<p class="foot">This toolkit supports the Surgical Ward Pocket Guide. It is a quick-reference and study aid for trained clinicians. It is not medical advice and does not replace clinical judgment, your hospital's protocols, local prescribing information or the advice of your senior. Drug names and doses are not printed here: use your hospital's formulary and tables. Progress and ticks are stored only in this browser on this device.</p>`;
 const COVERBOX=COVER?`<div class="coverbox"><img src="${COVER}" alt="Cover of the Surgical Ward Pocket Guide, 2nd Edition"></div>`:'';
 const HC=COVER?'hero two':'hero';
-function gate(){setNav('');app.innerHTML=`<section class="${HC}"><div><div class="eyebrow">2nd Edition &middot; Companion Toolkit</div><h1 class="big">Unlock your <em>ward toolkit.</em></h1><div class="rule"></div><p class="lead">Order checklists, call scripts, algorithm figures and flashcards that come with your copy of the book. Type the access code printed on the Activation Page, halfway through the book and just before Part 3.</p><div class="row" style="margin-top:20px"><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code" aria-label="Access code" style="min-width:230px;font-weight:700;letter-spacing:.08em"><button class="btn" id="go">Unlock</button></div><p class="err" id="err" role="alert"></p></div>${COVERBOX}</section>${FOOT}`;
-const f=async()=>{const v=$('#code').value.trim().toUpperCase();if(await sha(v)===HASH){S.unlocked=true;save();go('home')}else $('#err').textContent='That code does not match. Check the code printed in the book and try again.'};
+function gate(){setNav('');enter();app.innerHTML=`<section class="${HC}"><div><div class="eyebrow">2nd Edition &middot; Companion Toolkit</div><h1 class="big">Unlock your <em>ward toolkit.</em></h1><div class="rule"></div><p class="lead">Order checklists, call scripts, algorithm figures and flashcards that come with your copy of the book. Type the access code printed on the Activation Page, halfway through the book and just before Part 3.</p><div class="row" style="margin-top:20px"><input type="text" id="code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Access code" aria-label="Access code" style="min-width:230px;font-weight:700;letter-spacing:.08em"><button class="btn" id="go">Unlock</button></div><p class="err" id="err" role="alert"></p></div>${COVERBOX}</section>${FOOT}`;
+const f=async()=>{const v=$('#code').value.trim().toUpperCase();if(await sha(v)===HASH){S.unlocked=true;save();go('home')}else{$('#err').textContent='That code does not match. Check the code printed in the book and try again.';const g=$('#code');g.classList.remove('shake');void g.offsetWidth;g.classList.add('shake')}};
 $('#go').onclick=f;$('#code').onkeydown=e=>{if(e.key==='Enter')f()};$('#code').focus()}
 function home(){const nc=D.cards.length,nl=D.cl.length,na=D.algs.length;
 app.innerHTML=`<section class="${HC}"><div><div class="eyebrow">2nd Edition &middot; Companion Toolkit</div><h1 class="big">Ready at the bedside. <em>Ready for the call.</em></h1><div class="rule"></div><p class="lead">The checklists, scripts, algorithms and recall cards behind the Surgical Ward Pocket Guide, in your pocket.</p><div class="cta"><button class="btn" id="a">Open the checklists</button><button class="btn ghost" id="b">Practice with flashcards</button></div><div class="stats"><div><b>${nl}</b><span>Order checklists</span></div><div><b>${D.sc.length}</b><span>Call scripts</span></div><div><b>${na}</b><span>Algorithms</span></div><div><b>${nc}</b><span>Flashcards</span></div></div></div>${COVERBOX}</section>
 <div class="cards"><button class="fcard" data-r="lists"><i>&#10003;</i><b>Checklists</b><span>Admission, first hour after surgery, daily round and discharge. Tick, reset and print.</span></button><button class="fcard" data-r="scripts"><i>&#9990;</i><b>Call scripts</b><span>Say-aloud scripts for calling the senior, the surgeon and other teams.</span></button><button class="fcard" data-r="algos"><i>&#9776;</i><b>Algorithms</b><span>${na} one-page decision figures from the book, full size.</span></button><button class="fcard" data-r="flash"><i>&#9636;</i><b>Flashcards</b><span>What to do first, and when to escalate, for every section.</span></button></div>${FOOT}`;
 $('#a').onclick=()=>go('lists');$('#b').onclick=()=>go('flash');document.querySelectorAll('.fcard').forEach(b=>b.onclick=()=>go(b.dataset.r))}
 function lists(){app.innerHTML=`<div class="panel noprint"><div class="eyebrow">Checklists</div><h2 class="sec">Ward checklists</h2><p class="mute">Tick items as you go. Ticks stay on this device. Use Print for a paper copy. They are prompts, not a replacement for judgment or your hospital's forms.</p></div>`+D.cl.map(c=>`<div class="panel" id="p_${c.id}"><div class="row"><span class="chip">${c.id}</span><h3 class="cl">${esc(c.t)}</h3><span class="sp"></span><button class="btn ghost sm noprint" data-p="${c.id}">Print</button><button class="btn ghost sm noprint" data-r="${c.id}">Reset</button></div><div>${c.items.map((x,i)=>{const k=c.id+'_'+i;return`<label class="ck ${S.chk[k]?'done':''}"><input type="checkbox" data-k="${k}" ${S.chk[k]?'checked':''}><span>${esc(x)}</span></label>`}).join('')}</div></div>`).join('')+FOOT;
-document.querySelectorAll('.ck input').forEach(i=>i.onchange=()=>{S.chk[i.dataset.k]=i.checked;if(!i.checked)delete S.chk[i.dataset.k];save();i.parentNode.classList.toggle('done',i.checked)});
+document.querySelectorAll('.ck input').forEach(i=>i.onchange=()=>{S.chk[i.dataset.k]=i.checked;if(!i.checked)delete S.chk[i.dataset.k];save();i.parentNode.classList.toggle('done',i.checked);i.parentNode.classList.remove('pop');void i.parentNode.offsetWidth;if(i.checked)i.parentNode.classList.add('pop')});
 document.querySelectorAll('[data-r^=D]').forEach(b=>b.onclick=()=>{const c=D.cl.find(x=>x.id===b.dataset.r);c.items.forEach((x,i)=>delete S.chk[c.id+'_'+i]);save();lists()});
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.panel').forEach(p=>p.classList.add('hide-print'));$('#p_'+b.dataset.p).classList.remove('hide-print');window.print();document.querySelectorAll('.panel').forEach(p=>p.classList.remove('hide-print'))})}
 function scripts(){app.innerHTML=`<div class="panel"><div class="eyebrow">Call scripts</div><h2 class="sec">Say it in order</h2><p class="mute">Every script follows one order: who you are, who the patient is, the problem, what you have done, what you need, and when. Fill in the brackets.</p></div>`+D.sc.map(s=>`<div class="panel"><div class="row"><span class="chip">${s.id}</span><h3 class="cl">${esc(s.t)}</h3><span class="sp"></span><button class="btn ghost sm" data-c="${s.id}">Copy</button></div><div class="script">${esc(s.b)}</div></div>`).join('')+FOOT;
@@ -142,13 +187,17 @@ $('#all').onclick=()=>{document.querySelectorAll('#chaps input').forEach(c=>c.ch
 $('#cs').oninput=e=>{const t=e.target.value.trim().toLowerCase();document.querySelectorAll('#chaps .chap').forEach(l=>l.classList.toggle('hide',t&&!l.dataset.t.includes(t)))};
 $('#go').onclick=()=>{const p=[...document.querySelectorAll('#chaps input:checked')].map(c=>+c.value),k=$('#kind').value;let l=D.cards.filter(c=>p.includes(c.c)&&k.includes(c.k)&&!S.known[cardId(c)]);l=$('#sh').value==='1'?shuffle(l):l;flash(l)};
 $('#rs').onclick=()=>{S.known={};save();flashSetup()}}
-function flash(list){let i=0,back=false;
-function d(){if(!list.length||i>=list.length){app.innerHTML=`<div class="panel"><h2 class="sec">Stack finished</h2><p class="mute">You have worked through every card in this stack. Cards you marked as known stay hidden until you reset them.</p><div class="row"><button class="btn" id="b">Back to setup</button></div></div>`;$('#b').onclick=flashSetup;return}
-const c=list[i],esc2=c.k==='E';app.innerHTML=`<div class="panel"><div class="row"><span class="chip">Chapter ${c.c}</span>${esc2?'<span class="chip red">Escalate</span>':'<span class="chip">Do first</span>'}<span class="sp"></span><span class="tag">${i+1} of ${list.length}</span></div>
-<button class="flash ${back?'back':''} ${back&&esc2?'esc':''}" id="c" aria-label="Flip card">${back?esc(c.a):esc(esc2?'When do you escalate? ':'What do you do first? ')+'<br><b>'+esc(c.q)+'</b><br><span class="mute" style="font-size:14px">Tap to flip</span>'}</button>
+function flash(list){let i=0;
+function d(dir){if(!list.length||i>=list.length){app.innerHTML=`<div class="panel"><div class="done-ic">&#10003;</div><h2 class="sec">Stack finished</h2><p class="mute">You have worked through every card in this stack. Cards you marked as known stay hidden until you reset them.</p><div class="row"><button class="btn" id="b">Back to setup</button></div></div>`;$('#b').onclick=flashSetup;enter();return}
+const c=list[i],e=c.k==='E';
+app.innerHTML=`<div class="panel"><div class="row"><span class="chip">Chapter ${c.c}</span>${e?'<span class="chip red">Escalate</span>':'<span class="chip">Do first</span>'}<span class="sp"></span><span class="tag">${i+1} of ${list.length}</span></div>
+<div class="bar live" style="margin-top:12px"><div id="pg" style="width:${100*i/list.length}%"></div></div>
+<div class="deck"><div class="fwrap ${dir||''}" id="w"><button class="flip" id="c" aria-label="Flip card" aria-pressed="false"><span class="face front"><span>${esc(e?'When do you escalate? ':'What do you do first? ')}<br><b>${esc(c.q)}</b><br><span class="mute" style="font-size:14px">Tap to flip</span></span></span><span class="face back ${e?'esc':''}"><span>${esc(c.a)}</span></span></button></div></div>
 <div class="row"><button class="btn ghost" id="p" ${i?'':'disabled'}>Previous</button><button class="btn ghost" id="f">Flip</button><button class="btn ghost" id="l">Next</button><span class="sp"></span><button class="btn" id="k">I know this</button></div><p class="tag" style="margin-top:12px">${esc(c.q)}</p></div>`;
-const fl=()=>{back=!back;d()};$('#c').onclick=fl;$('#f').onclick=fl;
-$('#p').onclick=()=>{i--;back=false;d()};$('#l').onclick=()=>{i++;back=false;d()};$('#k').onclick=()=>{S.known[cardId(c)]=true;save();i++;back=false;d()}}d()}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{const g=$('#pg');if(g)g.style.width=(100*(i+1)/list.length)+'%'}));
+const fl=()=>{const b=$('#c');b.classList.toggle('flipped');b.setAttribute('aria-pressed',b.classList.contains('flipped'))};$('#c').onclick=fl;$('#f').onclick=fl;
+const nav=(fn,cls)=>{const w=$('#w');if(RM||!w){fn();return}w.className='fwrap '+cls;setTimeout(fn,270)};
+$('#p').onclick=()=>nav(()=>{i--;d('inL')},'outR');$('#l').onclick=()=>nav(()=>{i++;d('')},'outL');$('#k').onclick=()=>{S.known[cardId(c)]=true;save();nav(()=>{i++;d('')},'outUp')}}d('')}
 function progress(){const known=Object.keys(S.known).length,total=D.cards.length,ck=Object.keys(S.chk).length,ckt=D.cl.reduce((a,c)=>a+c.items.length,0),as=Object.keys(S.seen).filter(k=>k[0]==='a').length;
 const rows=D.chs.filter(c=>c[0]!==26).map(c=>{const t=D.cards.filter(x=>x.c===c[0]);const k=t.filter(x=>S.known[cardId(x)]).length;return{n:c[0],t:c[1],k,tot:t.length,pct:t.length?Math.round(100*k/t.length):0}});
 app.innerHTML=`<div class="panel"><div class="eyebrow">Progress</div><h2 class="sec">Your progress</h2><div class="kpi"><div><span>Cards known</span><div class="big-n">${known}</div><span>of ${total}</span></div><div><span>Checklist ticks</span><div class="big-n">${ck}</div><span>of ${ckt}</span></div><div><span>Algorithms viewed</span><div class="big-n">${as}</div><span>of ${D.algs.length}</span></div></div><div class="row"><button class="btn ghost" id="rst">Erase progress on this device</button></div></div>
